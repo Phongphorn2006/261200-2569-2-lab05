@@ -1,4 +1,4 @@
  public interface Wizard extends RPGCharacter {
-    double castFireball();
+    void castFireballTo(Character a);
     void heal();
 }

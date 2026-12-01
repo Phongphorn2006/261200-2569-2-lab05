@@ -114,4 +114,14 @@ public abstract class Character implements RPGCharacter{
     public void unequipAccessory(Accessory acc) {
 
     }
+
+    public void charStatus(){
+        IO.println("name :" + getName() + "| level :" + getLevel() + "| hp :" + getCurrentHP() + "| mn :" + getCurrentMN());
+        IO.println("run speed :" + getRunSpeed() + "| max run speed :" + getMaxRunSpeed());
+        IO.println("damage :" + getDamage() + "| defense :" + getDefense());
+
+        String swordInfo = (sword != null) ? sword.getName() + " (lev :" + sword.getLevel() + ")" : "null";
+        String shieldInfo = (shield != null) ? shield.getName() + " (lev :" + shield.getLevel() + ")" : "null";
+        IO.println("have sword :" + swordInfo + " | shield :" + shieldInfo);
+    }
 }
