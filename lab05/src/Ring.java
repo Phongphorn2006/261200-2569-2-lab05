@@ -1,4 +1,4 @@
-public interface Ring extends Accessory{
+public interface Ring extends RPGAccessory{
     double getBonusMN();
-    double getSpellPowerBonus();
+    double getBonusDamage();
 }

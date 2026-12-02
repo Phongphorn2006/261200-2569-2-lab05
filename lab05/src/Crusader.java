@@ -1,21 +1,18 @@
 public class Crusader extends Character implements Knight{
     private boolean isGuarding = false;
-
     public Crusader(String name) {
         super(name);
     }
-
     public void slashTo(Character a) {
         double mnCost = 25;
         double mulPower = 1.5;
-        if (super.mn >= mnCost){
-            super.mn -= mnCost;
-            a.hp -= super.attack() * mulPower;
+        if (consumeMana(mnCost)){
+            a.getAttacked(this.attack() * mulPower);
         }else {
             IO.println("need more mana to attack " + a.getName());}
     }
 
-    public void gard() {
+    public void guard() {
         isGuarding = true;
         IO.println("guard! (reduced damage by 50%)");
     }

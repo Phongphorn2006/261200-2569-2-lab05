@@ -1,4 +1,4 @@
 public interface Knight extends RPGCharacter{
     void slashTo(Character a);
-    void gard();
+    void guard();
 }
