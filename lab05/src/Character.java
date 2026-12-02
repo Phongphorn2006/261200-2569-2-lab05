@@ -1,5 +1,11 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Character implements RPGCharacter{
     //instance variable
+    protected List<Accessory> accessories = new ArrayList<>();
+    private int maxAccessrories = 3;
+
     protected String name;
     protected int level = 1;
     protected double mn = 50;
@@ -108,11 +114,21 @@ public abstract class Character implements RPGCharacter{
     }
 
     public void equipAccessory(Accessory acc) {
-
+        if (accessories.size() < maxAccessrories){
+            accessories.add(acc);
+            IO.println("equip " + acc.getName());
+        }else {
+            IO.println("Accessory slots are full! (Max " + maxAccessrories + ")");
+        }
     }
 
     public void unequipAccessory(Accessory acc) {
-
+        if (accessories.contains(acc)) {
+            accessories.remove(acc);
+            IO.println(getName() + " unequipped " + acc.getName());
+        } else {
+            IO.println("Accessory not found.");
+        }
     }
 
     public void charStatus(){
