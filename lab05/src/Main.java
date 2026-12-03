@@ -13,6 +13,8 @@ public class Main {
 
         draco.equipWeapon(excalibur);
         draco.equipAccessory(blackGorget);
+        draco.equipAccessory(blackGorget);
+        draco.equipAccessory(blackGorget);
 
         dumbledore.equipWeapon(aegis);
         dumbledore.equipAccessory(deathlyHallows);
@@ -33,9 +35,19 @@ public class Main {
         draco.unequipWeapon(excalibur);
         draco.equipWeapon(meedEto);
         draco.charStatus();
+
         IO.println("------------------------------------");
 
         IO.println("Draco use Slash Dumbledore!");
         draco.slashTo(dumbledore);
+        IO.println("------------------------------------");
+
+        //เอา blackGorget ออกอันหนึ่ง
+        draco.unequipAccessory(blackGorget);
+        draco.charStatus();
+        IO.println("------------------------------------");
+        blackGorget.levelUP();
+        draco.charStatus();
+
     }
 }

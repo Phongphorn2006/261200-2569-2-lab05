@@ -8,8 +8,6 @@ public class EldenRing extends Accessory implements Ring{
         this.bonusDamage = bonusSpellPower;
     }
 
-
-
     public double getBonusMN() {
         return bonusMN;
     }
