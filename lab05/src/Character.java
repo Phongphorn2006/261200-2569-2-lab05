@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Character implements RPGCharacter{
+public abstract class Character implements RPGCharacter {
     //instance variable
     protected List<Accessory> accessories = new ArrayList<>();
     private final int maxAccessrories = 3;
@@ -157,13 +157,18 @@ public abstract class Character implements RPGCharacter{
     }
 
     public void charStatus(){
+        recalculateStats();
+
         IO.println("name :" + getName() + "| level :" + getLevel() + "| hp :" + getCurrentHP() + "| mn :" + getCurrentMN());
         IO.println("run speed :" + getRunSpeed() + "| max run speed :" + getMaxRunSpeed());
         IO.println("baseDamage :" + getDamage() + "| baseDefense :" + getDefense());
 
         String swordInfo = (sword != null) ? sword.getName() + " (lev :" + sword.getLevel() + ")" : "null";
-        String shieldInfo = (shield != null) ? shield.getName() + " (lev :" + shield.getLevel() + ")" : "null";
+        String shieldInfo = (shield != null) ? shield.getName() + " (lev : " + shield.getLevel() + ")" : "null";
+
+
         IO.println("have sword :" + swordInfo + " | shield :" + shieldInfo);
+        printAccessoryNames();
     }
 
     protected boolean consumeMana(double cost) {
@@ -172,5 +177,13 @@ public abstract class Character implements RPGCharacter{
             return true;
         }
         return false;
+    }
+
+    private void printAccessoryNames(){
+        IO.print("Accessories: " );
+        for (Accessory accessory : accessories) {
+            IO.print(accessory.name + "(lev : " + accessory.getLevel() + ") ," );
+        }
+        IO.println();
     }
 }
